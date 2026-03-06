@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroHub Mini</title>
+    <style>
+        body {
+            background-color: #0a0a0c;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        .header-title {
+            font-size: 20px; /* Ukuran font judul lebih kecil */
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+        }
+
+        .main-container {
+            width: 85%;
+            max-width: 400px; /* Lebar maksimal diperkecil dari 600px ke 400px */
+            background-color: #0f0f14;
+            border: 2px solid #00ffff; /* Border lebih tipis */
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.15);
+        }
+
+        .code-box {
+            background-color: #14141e;
+            border-radius: 6px;
+            padding: 10px;
+            height: 200px; /* Tinggi kotak script diperpendek */
+            overflow-y: auto;
+            white-space: pre;
+            font-family: 'Consolas', monospace;
+            font-size: 11px; /* Font script lebih kecil agar muat banyak */
+            color: #00ffff;
+            border: 1px solid #1e1e2d;
+            margin-bottom: 15px;
+        }
+
+        /* Scrollbar lebih tipis */
+        .code-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .code-box::-webkit-scrollbar-thumb {
+            background: #00ffff;
+            border-radius: 10px;
+        }
+
+        .copy-btn {
+            background-color: #00ffff;
+            color: #0f0f14;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: block;
+            width: 100%;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+            background-color: #00cccc;
+        }
+
+        .status-msg {
+            color: #00ff00;
+            font-size: 11px;
+            margin-top: 8px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">AeroHub × Script</div>
+
+    <div class="main-container">
+        <div class="code-box" id="scriptCode">-- [[ AEROHUB CUSTOM GUI MOBILE - FIX TOGGLE ]] --
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local UIStroke = Instance.new("UIStroke")
+local Title = Instance.new("TextLabel")
+local ButtonLayout = Instance.new("UIGridLayout")
+local Container = Instance.new("ScrollingFrame")
+local DiscordText = Instance.new("TextLabel")
+
+ScreenGui.Name = "AeroHub_Mobile"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+MainFrame.Position = UDim2.new(0.3, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 350, 0, 280)
+MainFrame.Active = true
+MainFrame.Draggable = true 
+
+UICorner.CornerRadius = UDim.new(0, 15)
+UICorner.Parent = MainFrame
+
+UIStroke.Thickness = 3
+UIStroke.Color = Color3.fromRGB(0, 255, 255)
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+UIStroke.Parent = MainFrame
+
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 0, 0, 10)
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "AeroHub By Axem"
+Title.TextColor3 = Color3.fromRGB(0, 255, 255)
+Title.TextSize = 24
+
+Container.Name = "Container"
+Container.Parent = MainFrame
+Container.BackgroundTransparency = 1
+Container.Position = UDim2.new(0.05, 0, 0.2, 0)
+Container.Size = UDim2.new(0.9, 0, 0.65, 0)
+Container.CanvasSize = UDim2.new(0, 0, 1.2, 0)
+Container.ScrollBarThickness = 0
+
+ButtonLayout.Parent = Container
+ButtonLayout.FillDirection = Enum.FillDirection.Horizontal
+ButtonLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ButtonLayout.CellPadding = UDim2.new(0, 10, 0, 10)
+ButtonLayout.CellSize = UDim2.new(0, 145, 0, 40)
+
+DiscordText.Name = "DiscordText"
+DiscordText.Parent = MainFrame
+DiscordText.BackgroundTransparency = 1
+DiscordText.Position = UDim2.new(0, 0, 0.88, 0)
+DiscordText.Size = UDim2.new(1, 0, 0, 25)
+DiscordText.Font = Enum.Font.GothamMedium
+DiscordText.Text = "Join My Discord 🔗"
+DiscordText.TextColor3 = Color3.fromRGB(0, 255, 255)
+DiscordText.TextSize = 14
+
+local function createButton(txt, callback)
+    local btn = Instance.new("TextButton")
+    local btnCorner = Instance.new("UICorner")
+    local btnStroke = Instance.new("UIStroke")
+
+    btn.Name = txt
+    btn.Parent = Container
+    btn.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+    btn.Font = Enum.Font.GothamBold
+    btn.Text = txt
+    btn.TextColor3 = Color3.fromRGB(0, 255, 255)
+    btn.TextSize = 14
+    
+    btnCorner.CornerRadius = UDim.new(0, 8)
+    btnCorner.Parent = btn
+    
+    btnStroke.Color = Color3.fromRGB(0, 255, 255)
+    btnStroke.Thickness = 1
+    btnStroke.Parent = btn
+
+    btn.MouseButton1Click:Connect(function()
+        callback(btn)
+    end)
+end
+
+-- [[ LOGIC FITUR FIX ]] --
+local lp = game.Players.LocalPlayer
+local flying = false
+local noclips = false
+local infJumpActive = false
+local speed = 50
+local jumpConn = nil
+local noclipConn = nil
+
+-- 1. Fly
+createButton("🚀 Fly", function(btn)
+    flying = not flying
+    btn.BackgroundColor3 = flying and Color3.fromRGB(0, 100, 100) or Color3.fromRGB(20, 20, 30)
+    local char = lp.Character or lp.CharacterAdded:Wait()
+    local root = char:WaitForChild("HumanoidRootPart")
+    if flying then
+        local bv = Instance.new("BodyVelocity", root)
+        bv.Name = "AeroFly"
+        bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+        task.spawn(function()
+            while flying do
+                local cam = workspace.CurrentCamera
+                if char.Humanoid.MoveDirection.Magnitude > 0 then
+                    bv.Velocity = cam.CFrame.LookVector * speed
+                else
+                    bv.Velocity = Vector3.new(0, 0, 0)
+                end
+                task.wait()
+            end
+            if root:FindFirstChild("AeroFly") then root.AeroFly:Destroy() end
+        end)
+    end
+end)
+
+-- 2. Noclip FIX
+createButton("👾 Noclip", function(btn)
+    noclips = not noclips
+    btn.BackgroundColor3 = noclips and Color3.fromRGB(0, 100, 100) or Color3.fromRGB(20, 20, 30)
+    if noclips then
+        noclipConn = game:GetService("RunService").Stepped:Connect(function()
+            if noclips and lp.Character then
+                for _, v in pairs(lp.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then v.CanCollide = false end
+                end
+            end
+        end)
+    else
+        if noclipConn then noclipConn:Disconnect() end
+    end
+end)
+
+-- 3. Infinite Jump FIX
+createButton("🌑 Inf Jump", function(btn)
+    infJumpActive = not infJumpActive
+    btn.BackgroundColor3 = infJumpActive and Color3.fromRGB(0, 100, 100) or Color3.fromRGB(20, 20, 30)
+    
+    if infJumpActive then
+        jumpConn = game:GetService("UserInputService").JumpRequest:Connect(function()
+            if infJumpActive then
+                lp.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+            end
+        end)
+    else
+        if jumpConn then jumpConn:Disconnect() end
+    end
+end)
+
+-- 4. Rejoin
+createButton("📤 Rejoin", function()
+    game:GetService("TeleportService"):Teleport(game.PlaceId, lp)
+end)</div>
+
+        <button class="copy-btn" onclick="copyToClipboard()">Copy Text 📋</button>
+        <div class="status-msg" id="statusMsg">Copied to Clipboard!</div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const code = document.getElementById('scriptCode').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const status = document.getElementById('statusMsg');
+                status.style.display = 'block';
+                setTimeout(() => { status.style.display = 'none'; }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
